@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Jay Gohil | Backend Focused Full Stack Engineer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Typed JS -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <style>
+    :root {
+      --bg: #050816;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --secondary: #06b6d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle,
+          rgba(99, 102, 241, 0.2),
+          transparent 70%);
+      top: -200px;
+      right: -200px;
+      z-index: -1;
+      animation: blob 12s infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle,
+          rgba(6, 182, 212, 0.18),
+          transparent 70%);
+      bottom: -200px;
+      left: -200px;
+      z-index: -1;
+      animation: blob 14s infinite alternate;
+    }
+
+    @keyframes blob {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px);
+      background-size: 40px 40px;
+      z-index: -2;
+      mask-image: radial-gradient(circle at center,
+          black 40%,
+          transparent 100%);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5, 8, 22, 0.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(to right,
+          var(--primary),
+          var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 15px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 120px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+    }
+
+    .hero-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 70px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      min-width: 320px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 999px;
+      color: #c7d2fe;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 74px;
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right,
+          var(--primary),
+          var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 40px;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 18px;
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 16px 30px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,
+          var(--primary),
+          var(--secondary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .profile-card {
+      width: 400px;
+      height: 500px;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .glow-ring {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,
+          var(--primary),
+          var(--secondary));
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.35;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .floating-tech {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-weight: 600;
+      animation: floatTech 4s infinite ease-in-out;
+    }
+
+    .floating-tech.one {
+      top: 40px;
+      left: -40px;
+    }
+
+    .floating-tech.two {
+      bottom: 40px;
+      right: -30px;
+    }
+
+    .floating-tech.three {
+      top: 50%;
+      right: -60px;
+    }
+
+    @keyframes floatTech {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .section-title {
+      font-size: 54px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 70px;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(15px);
+      transition: 0.4s;
+    }
+
+    .glass:hover {
+      transform: translateY(-10px);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .stats-grid {
+      display: grid;
+      gap: 30px;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .skill-card {
+      padding: 35px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 25px;
+      font-size: 22px;
+      color: var(--secondary);
+    }
+
+    .skill-card ul {
+      list-style: none;
+      color: #cbd5e1;
+      line-height: 2.2;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      border-left: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-item {
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: absolute;
+      left: -50px;
+      top: 10px;
+      box-shadow: 0 0 25px var(--primary);
+    }
+
+    .timeline-item h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item span {
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    .timeline-item p {
+      margin-top: 20px;
+      color: #cbd5e1;
+      line-height: 1.9;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-image {
+      height: 220px;
+      background: linear-gradient(135deg,
+          rgba(99, 102, 241, 0.4),
+          rgba(6, 182, 212, 0.4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+    }
+
+    .project-content {
+      padding: 30px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .project-content p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech-stack span {
+      background: rgba(99, 102, 241, 0.15);
+      color: #c7d2fe;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .terminal {
+      padding: 40px;
+      font-family: monospace;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    .terminal .green {
+      color: #22c55e;
+    }
+
+    .terminal .blue {
+      color: #38bdf8;
+    }
+
+    .terminal .yellow {
+      color: #facc15;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 40px 30px;
+    }
+
+    .stat-card h2 {
+      font-size: 60px;
+      background: linear-gradient(to right,
+          var(--primary),
+          var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      color: #cbd5e1;
+    }
+
+    footer {
+      padding: 60px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .socials {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .socials a {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(135deg,
+          var(--primary),
+          var(--secondary));
+    }
+
+    @media(max-width: 992px) {
+
+      .hero h1 {
+        font-size: 54px;
+      }
+
+      .hero-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .floating-tech {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .section-title {
+        font-size: 40px;
+      }
+
+      .profile-card {
+        width: 320px;
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container">
+      <div class="logo">Jay Gohil</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="hero-wrapper">
+
+        <div class="hero-left" data-aos="fade-right">
+
+          <div class="badge">
+            <i class="fa-solid fa-circle-check"></i>
+            Backend Focused Full Stack Engineer
+          </div>
+
+          <h1>
+            Crafting scalable
+            <span>backend systems</span>
+            & modern digital experiences.
+          </h1>
+
+          <div class="typing">
+            <span id="typed"></span>
+          </div>
+
+          <p>
+            Full Stack Engineer with 4.5+ years of experience specializing in
+            Node.js, NestJS, Microservices, Redis, AWS integrations,
+            WebSockets, and production-grade Flutter application development.
+          </p>
+
+          <div class="btn-group">
+
+            <a href="#" class="btn btn-primary">
+              <i class="fa-solid fa-download"></i>
+              Download Resume
+            </a>
+
+            <a href="#projects" class="btn btn-outline">
+              <i class="fa-solid fa-code"></i>
+              Explore Projects
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- PROFILE -->
+        <div class="hero-right" data-aos="fade-left">
+
+          <div class="glow-ring"></div>
+
+          <div class="profile-card">
+
+            <!-- ADD YOUR IMAGE -->
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop"
+              alt="Profile">
+
+          </div>
+
+          <div class="floating-tech one">
+            Node.js + NestJS
+          </div>
+
+          <div class="floating-tech two">
+            Flutter Expert
+          </div>
+
+          <div class="floating-tech three">
+            AWS + Redis
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <div class="container">
+
+      <h2 class="section-title" data-aos="fade-up">
+        About Me
+      </h2>
+
+      <p class="section-subtitle" data-aos="fade-up">
+        Backend-focused Full Stack Engineer building scalable systems,
+        production-grade APIs, real-time architectures, and premium mobile
+        experiences for enterprise and startup ecosystems.
+      </p>
+
+      <div class="glass terminal" data-aos="zoom-in">
+
+        <div>
+          <span class="blue">$</span> npm run engineer-profile
+        </div>
+
+        <div class="green">
+          ✔ Backend Architecture
+        </div>
+
+        <div class="green">
+          ✔ Microservices Systems
+        </div>
+
+        <div class="green">
+          ✔ Real-time Applications
+        </div>
+
+        <div class="green">
+          ✔ AI Integrations
+        </div>
+
+        <div class="green">
+          ✔ Enterprise Flutter Apps
+        </div>
+
+        <div class="yellow">
+          → Passionate about scalable engineering & clean architecture.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title" data-aos="fade-up">
+        Technical Expertise
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="glass skill-card" data-aos="fade-up">
+          <h3>Backend Engineering</h3>
+
+          <ul>
+            <li>Node.js</li>
+            <li>NestJS</li>
+            <li>Microservices</li>
+            <li>REST APIs</li>
+            <li>WebSockets</li>
+            <li>Redis Queue</li>
+          </ul>
+        </div>
+
+        <div class="glass skill-card" data-aos="fade-up">
+          <h3>Database & Cloud</h3>
+
+          <ul>
+            <li>PostgreSQL</li>
+            <li>MongoDB</li>
+            <li>AWS Services</li>
+            <li>Firebase</li>
+            <li>Docker Basics</li>
+            <li>Scalable Systems</li>
+          </ul>
+        </div>
+
+        <div class="glass skill-card" data-aos="fade-up">
+          <h3>Mobile Engineering</h3>
+
+          <ul>
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>GetX / Bloc</li>
+            <li>Clean Architecture</li>
+            <li>Animations</li>
+            <li>Native Integrations</li>
+          </ul>
+        </div>
+
+        <div class="glass skill-card" data-aos="fade-up">
+          <h3>Integrations</h3>
+
+          <ul>
+            <li>Stripe Payments</li>
+            <li>AI Systems</li>
+            <li>IoT Streaming</li>
+            <li>Push Notifications</li>
+            <li>Video SDKs</li>
+            <li>Deep Linking</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+
+    <div class="container">
+
+      <h2 class="section-title" data-aos="fade-up">
+        Experience
+      </h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item" data-aos="fade-right">
+
+          <h3>Sigma Solve Pvt. Ltd.</h3>
+
+          <span>
+            Senior Full Stack Developer • 2023 - Present
+          </span>
+
+          <p>
+            Building scalable backend systems using Node.js & NestJS while
+            developing production-grade Flutter applications. Worked on
+            AI-powered systems, real-time architectures, Stripe payments,
+            AWS integrations, and enterprise mobile applications.
+          </p>
+
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+
+          <h3>Codefencers Pvt. Ltd.</h3>
+
+          <span>
+            Senior Developer • 2022 - 2023
+          </span>
+
+          <p>
+            Led Flutter application development and transitioned deeply into
+            backend engineering using Node.js while mentoring developers and
+            managing scalable mobile ecosystems.
+          </p>
+
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+
+          <h3>Formics.io</h3>
+
+          <span>
+            Software Developer • 2021
+          </span>
+
+          <p>
+            Worked on mobile UI engineering, Firebase integrations,
+            REST APIs, and production deployment workflows.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+
+    <div class="container">
+
+      <h2 class="section-title" data-aos="fade-up">
+        Featured Projects
+      </h2>
+
+      <div class="projects-grid">
+
+        <div class="glass project-card" data-aos="zoom-in">
+
+          <div class="project-image">
+            🤖
+          </div>
+
+          <div class="project-content">
+
+            <h3>Kitchen Cloud</h3>
+
+            <p>
+              AI-powered recipe assistant using multi-agent architecture,
+              ChromaDB, and Vercel AI SDK with NestJS backend services.
+            </p>
+
+            <div class="tech-stack">
+              <span>Flutter</span>
+              <span>NestJS</span>
+              <span>AI</span>
+              <span>ChromaDB</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="glass project-card" data-aos="zoom-in">
+
+          <div class="project-image">
+            🏥
+          </div>
+
+          <div class="project-content">
+
+            <h3>Guerra Med</h3>
+
+            <p>
+              Real-time healthcare monitoring platform with IoT streaming,
+              AWS integration, fall detection, and microservices architecture.
+            </p>
+
+            <div class="tech-stack">
+              <span>NestJS</span>
+              <span>AWS</span>
+              <span>IoT</span>
+              <span>WebSockets</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="glass project-card" data-aos="zoom-in">
+
+          <div class="project-image">
+            🚀
+          </div>
+
+          <div class="project-content">
+
+            <h3>AspireVue</h3>
+
+            <p>
+              Enterprise e-learning platform with Stripe payments,
+              notifications, scalable APIs, and deep linking architecture.
+            </p>
+
+            <div class="tech-stack">
+              <span>Flutter</span>
+              <span>Node.js</span>
+              <span>Stripe</span>
+              <span>Firebase</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+  <section>
+
+    <div class="container">
+
+      <div class="stats-grid">
+
+        <div class="glass stat-card" data-aos="fade-up">
+          <h2>4.5+</h2>
+          <p>Years Experience</p>
+        </div>
+
+        <div class="glass stat-card" data-aos="fade-up">
+          <h2>10+</h2>
+          <p>Production Apps</p>
+        </div>
+
+        <div class="glass stat-card" data-aos="fade-up">
+          <h2>5+</h2>
+          <p>Enterprise Systems</p>
+        </div>
+
+        <div class="glass stat-card" data-aos="fade-up">
+          <h2>100K+</h2>
+          <p>Users Reached</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="container">
+
+      <h2 class="section-title" data-aos="fade-up">
+        Let's Build Something Great
+      </h2>
+
+      <div class="glass"
+        style="padding:50px;text-align:center;"
+        data-aos="zoom-in">
+
+        <p style="color:#cbd5e1;margin-bottom:25px;font-size:18px;">
+          Open for Backend Engineering, Full Stack, and Enterprise Development opportunities.
+        </p>
+
+        <h3 style="margin-bottom:15px;">
+          📧 mrj19981998@gmail.com
+        </h3>
+
+        <h3 style="margin-bottom:15px;">
+          📱 +91 9099477144
+        </h3>
+
+        <h3>
+          📍 Ahmedabad, India
+        </h3>
+
+        <div class="socials">
+
+          <a href="#">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-linkedin"></i>
+          </a>
+
+          <a href="#">
+            <i class="fab fa-twitter"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    © 2026 Jay Gohil • Backend Focused Full Stack Engineer
+
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      duration: 1200,
+      once: true
+    });
+
+    new Typed("#typed", {
+      strings: [
+        "Node.js Engineer",
+        "NestJS Specialist",
+        "Microservices Developer",
+        "Flutter Expert",
+        "Backend Architect"
+      ],
+      typeSpeed: 60,
+      backSpeed: 40,
+      loop: true
+    });
+  </script>
+
+</body>
+
+</html>
